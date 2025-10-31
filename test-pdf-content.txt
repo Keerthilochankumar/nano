@@ -1,0 +1,46 @@
+RAG System Documentation
+
+Introduction
+This document provides comprehensive information about the Retrieval-Augmented Generation (RAG) system implementation.
+
+Features
+- Multi-file upload support including PDF, Word, CSV, and text files
+- Advanced embedding generation with multiple provider support
+- Document chunking with configurable overlap
+- Vector similarity search using Pinecone
+- Real-time document management
+- System health monitoring
+
+File Support
+The system now supports the following file formats:
+- Text files (.txt)
+- Markdown files (.md)
+- JSON files (.json)
+- PDF files (.pdf)
+- CSV files (.csv)
+- RTF files (.rtf)
+- Word documents (.doc, .docx)
+
+Each file can be up to 10MB in size.
+
+Embedding Providers
+1. OpenAI Embeddings (text-embedding-3-small) - 1536 dimensions
+2. Hugging Face Transformers (sentence-transformers/all-MiniLM-L6-v2) - 384 dimensions
+3. Enhanced fallback embedding - configurable dimensions
+
+The system automatically adjusts embedding dimensions to match your Pinecone index configuration.
+
+Usage Instructions
+1. Upload documents through the web interface
+2. Documents are automatically processed and chunked
+3. Embeddings are generated and stored in Pinecone
+4. Use the chat interface with RAG enabled to query your documents
+5. The system will retrieve relevant context and provide accurate responses
+
+Technical Details
+- Chunk size: 1000 characters (configurable)
+- Chunk overlap: 200 characters (configurable)
+- Maximum file size: 10MB per file
+- Supported embedding dimensions: 384, 768, 1024, 1536 (auto-adjusted)
+
+This system provides a robust foundation for building knowledge-based AI applications.

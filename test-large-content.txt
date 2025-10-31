@@ -1,0 +1,68 @@
+This is a test document to verify that the chunking system works correctly with various text sizes.
+
+The RAG (Retrieval-Augmented Generation) system is designed to handle documents of various sizes efficiently. Here's how it works:
+
+1. Document Upload and Processing
+When you upload a document, the system first validates the file size and type. Files larger than 10MB are rejected to prevent memory issues. The system supports multiple file formats including PDF, Word documents, text files, markdown, JSON, CSV, and RTF files.
+
+2. Text Extraction
+For different file types, the system uses appropriate extraction methods:
+- PDF files: Uses pdfjs-dist library for robust text extraction
+- Word documents: Attempts text extraction from .doc and .docx files
+- Text files: Direct reading of content
+- JSON files: Structured data processing
+- CSV files: Tabular data handling
+
+3. Text Chunking
+The extracted text is divided into smaller, manageable chunks. This is crucial for several reasons:
+- Vector databases work better with smaller text segments
+- Embedding models have token limits
+- Smaller chunks provide more precise search results
+- Memory usage is optimized
+
+The chunking process includes:
+- Configurable chunk size (default: 1000 characters)
+- Overlap between chunks (default: 200 characters) to maintain context
+- Safety limits to prevent memory issues
+- Validation to ensure meaningful content
+
+4. Embedding Generation
+Each text chunk is converted into a vector embedding using one of several methods:
+- OpenAI embeddings (primary method)
+- Hugging Face transformers (secondary method)
+- Enhanced local embeddings (fallback method)
+
+The system automatically adjusts embedding dimensions to match your Pinecone index configuration.
+
+5. Vector Storage
+The embeddings are stored in Pinecone vector database with metadata including:
+- Original filename
+- Chunk index and total chunks
+- File type and size
+- Upload timestamp
+- Source information for citations
+
+6. Retrieval and Search
+When you ask questions, the system:
+- Converts your query into an embedding
+- Searches for similar vectors in Pinecone
+- Retrieves the most relevant text chunks
+- Provides context to the language model
+- Generates responses with source citations
+
+This comprehensive approach ensures that your documents are processed efficiently and can be searched effectively, regardless of their original format or size.
+
+The system includes multiple safety measures:
+- File size limits to prevent memory issues
+- Text truncation for extremely large documents
+- Batch processing for large numbers of chunks
+- Error handling and fallback methods
+- Progress tracking for long operations
+
+Performance optimizations include:
+- Efficient chunking algorithms
+- Parallel processing where possible
+- Memory management for large files
+- Caching of frequently accessed data
+
+This makes the RAG system robust and suitable for production use with real-world documents of varying sizes and complexity.

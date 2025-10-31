@@ -1,0 +1,17 @@
+This is a test document for the RAG system.
+
+The RAG (Retrieval-Augmented Generation) system allows you to upload documents and then query them using natural language. This system uses Pinecone as the vector database to store document embeddings.
+
+Key features of this RAG system:
+1. Multi-file upload support
+2. Automatic text chunking
+3. Vector embeddings generation
+4. Semantic search capabilities
+5. Source citation in responses
+
+You can upload various file types including:
+- Plain text files (.txt)
+- Markdown files (.md)
+- JSON files (.json)
+
+The system will automatically process your documents, create embeddings, and store them in the Pinecone vector database for fast retrieval during conversations.

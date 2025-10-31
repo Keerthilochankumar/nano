@@ -1,0 +1,11 @@
+Topic,Description,Category,Importance
+RAG Systems,Retrieval-Augmented Generation combines search with AI generation,AI/ML,High
+Vector Databases,Specialized databases for storing and querying high-dimensional vectors,Database,High
+Embeddings,Numerical representations of text that capture semantic meaning,NLP,High
+Pinecone,Cloud-based vector database service with fast similarity search,Database,Medium
+OpenAI API,Provides access to GPT models and embedding services,API,Medium
+Chunking,Process of breaking large documents into smaller searchable pieces,Text Processing,Medium
+Semantic Search,Search based on meaning rather than exact keyword matching,Search,High
+Document Processing,Converting various file formats into searchable text,Data Processing,Medium
+File Upload,Web interface for users to upload documents to the system,UI/UX,Low
+System Monitoring,Real-time tracking of system health and performance,DevOps,Medium
